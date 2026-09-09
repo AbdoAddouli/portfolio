@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Addouli Abdelmoumen | Salesforce Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #16324F;
+            --accent-light: #1e4a73;
+            --accent-glow: rgba(22, 50, 79, 0.15);
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --orange: #f59e0b;
+            --purple: #8b5cf6;
+            --blue: #3b82f6;
+            --gradient: linear-gradient(135deg, #16324F 0%, #1e4a73 50%, #2563eb 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+        nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .nav-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.8rem 2rem;
+        }
+        .nav-logo {
+            font-weight: 800; font-size: 1.1rem; color: var(--accent);
+            text-decoration: none; letter-spacing: -0.5px;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-muted);
+            font-size: 0.9rem; font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .hamburger {
+            display: none; background: none; border: none;
+            cursor: pointer; flex-direction: column; gap: 5px;
+        }
+        .hamburger span {
+            display: block; width: 24px; height: 2px;
+            background: var(--accent); transition: 0.3s;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            background: var(--gradient); position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.08) 0%, transparent 60%);
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-content {
+            max-width: 1100px; margin: 0 auto; padding: 6rem 2rem 4rem;
+            position: relative; z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 100px; padding: 0.4rem 1rem;
+            font-size: 0.8rem; color: rgba(255,255,255,0.9); font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        .hero-badge .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--success); animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 800; color: #fff;
+            letter-spacing: -1.5px; line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .hero h1 span { color: #60a5fa; }
+        .hero-sub {
+            font-size: 1.15rem; color: rgba(255,255,255,0.7);
+            max-width: 550px; margin-bottom: 2rem; font-weight: 300;
+        }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.75rem 1.5rem; border-radius: 10px;
+            font-size: 0.9rem; font-weight: 600; text-decoration: none;
+            transition: all 0.3s; cursor: pointer; border: none;
+        }
+        .btn-primary {
+            background: #fff; color: var(--accent);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .btn-outline {
+            background: transparent; color: #fff;
+            border: 1.5px solid rgba(255,255,255,0.3);
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+
+        .hero-stats {
+            display: flex; gap: 3rem; margin-top: 3rem;
+            padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-num { font-size: 2rem; font-weight: 800; color: #fff; }
+        .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* ── SECTIONS ── */
+        section { padding: 5rem 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-tag {
+            display: inline-block; font-size: 0.75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 2px;
+            color: var(--accent); background: var(--accent-glow);
+            padding: 0.3rem 1rem; border-radius: 100px; margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-size: 2.2rem; font-weight: 800;
+            letter-spacing: -1px; color: var(--text);
+        }
+        .section-desc {
+            color: var(--text-muted); max-width: 550px;
+            margin: 0.8rem auto 0; font-size: 1rem;
+        }
+
+        /* ── EXPERIENCE ── */
+        .timeline { position: relative; padding-left: 2.5rem; }
+        .timeline::before {
+            content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+            width: 2px; background: linear-gradient(180deg, var(--accent), var(--blue));
+        }
+        .timeline-item { position: relative; margin-bottom: 2.5rem; }
+        .timeline-dot {
+            position: absolute; left: -2.5rem; top: 0.3rem;
+            width: 18px; height: 18px; border-radius: 50%;
+            background: var(--card-bg); border: 3px solid var(--accent);
+            z-index: 1;
+        }
+        .timeline-item:first-child .timeline-dot {
+            background: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+        .timeline-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .timeline-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+        }
+        .tl-header { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 0.5rem; }
+        .tl-role { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+        .tl-date {
+            font-size: 0.78rem; font-weight: 600; color: var(--accent);
+            background: var(--accent-glow); padding: 0.2rem 0.7rem;
+            border-radius: 100px;
+        }
+        .tl-company { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+        .tl-list { list-style: none; }
+        .tl-list li {
+            position: relative; padding-left: 1.2rem;
+            font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.4rem;
+        }
+        .tl-list li::before {
+            content: ''; position: absolute; left: 0; top: 0.55rem;
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--blue);
+        }
+
+        /* ── PROJECTS ── */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 1.5rem; }
+        .project-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 16px; overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 50px rgba(0,0,0,0.08);
+        }
+        .project-banner {
+            height: 8px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+        }
+        .project-banner.power {
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+        }
+        .project-body { padding: 1.8rem; }
+        .project-tag {
+            display: inline-block; font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+            color: var(--accent); background: var(--accent-glow);
+            padding: 0.2rem 0.7rem; border-radius: 100px; margin-bottom: 0.8rem;
+        }
+        .project-tag.power { color: #f59e0b; background: rgba(245,158,11,0.1); }
+        .project-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; }
+        .project-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.2rem; line-height: 1.7; }
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+        .tech-pill {
+            font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.6rem;
+            border-radius: 100px; background: #f1f5f9; color: var(--text-muted);
+        }
+        .project-link {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            font-size: 0.85rem; font-weight: 600; color: var(--accent);
+            text-decoration: none; transition: gap 0.2s;
+        }
+        .project-link:hover { gap: 0.7rem; }
+
+        /* ── SKILLS ── */
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+        .skill-group {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.5rem;
+            transition: transform 0.3s;
+        }
+        .skill-group:hover { transform: translateY(-3px); }
+        .skill-group-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; margin-bottom: 1rem;
+        }
+        .skill-group-icon.sf { background: rgba(59,130,246,0.1); color: var(--blue); }
+        .skill-group-icon.dev { background: rgba(16,185,129,0.1); color: var(--success); }
+        .skill-group-icon.ai { background: rgba(139,92,246,0.1); color: var(--purple); }
+        .skill-group-icon.data { background: rgba(245,158,11,0.1); color: var(--orange); }
+        .skill-group-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .skill-tag {
+            font-size: 0.75rem; font-weight: 500; padding: 0.3rem 0.7rem;
+            border-radius: 8px; background: var(--bg); color: var(--text-muted);
+        }
+
+        /* ── CERTS ── */
+        .certs-row { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+        .cert-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 14px; padding: 1.3rem 1.5rem;
+            text-align: center; min-width: 200px; flex: 1; max-width: 260px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cert-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+        .cert-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .cert-name { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+        .cert-year { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+        /* ── CONTACT ── */
+        .contact-section { background: var(--gradient); border-radius: 0; }
+        .contact-section .section-tag { background: rgba(255,255,255,0.15); color: #fff; }
+        .contact-section .section-title { color: #fff; }
+        .contact-section .section-desc { color: rgba(255,255,255,0.7); }
+        .contact-grid {
+            display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+        }
+        .contact-item {
+            display: flex; align-items: center; gap: 0.8rem;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px; padding: 1rem 1.4rem;
+            text-decoration: none; color: #fff;
+            transition: background 0.3s;
+        }
+        .contact-item:hover { background: rgba(255,255,255,0.18); }
+        .contact-icon { font-size: 1.3rem; }
+        .contact-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+        .contact-value { font-size: 0.9rem; font-weight: 600; }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center; padding: 2rem;
+            font-size: 0.8rem; color: var(--text-muted);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .hero-stats { gap: 1.5rem; }
+            .stat-num { font-size: 1.5rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">A.Addouli</a>
+        <ul class="nav-links">
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="hamburger" onclick="this.classList.toggle('active')">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+        <div style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
+            <img src="portfolio.jpg" alt="Addouli Abdelmoumen" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,0.25); box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
+            <div>
+                <div class="hero-badge"><span class="dot"></span> Available for opportunities</div>
+                <h1>Building Smart<br>Salesforce <span>Solutions</span></h1>
+            </div>
+        </div>
+        <p class="hero-sub">Salesforce Administrator, Developer & Consultant with 4+ years of experience delivering end-to-end solutions — from configuration and automation to Apex, LWC, Data Cloud, and Agentforce.</p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        </div>
+        <div class="hero-stats">
+            <div><div class="stat-num">4+</div><div class="stat-label">Years Experience</div></div>
+            <div><div class="stat-num">5</div><div class="stat-label">Certifications</div></div>
+            <div><div class="stat-num">16</div><div class="stat-label">GitHub Projects</div></div>
+            <div><div class="stat-num">60+</div><div class="stat-label">Apex Classes</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Career Path</div>
+            <h2 class="section-title">Professional Experience</h2>
+            <p class="section-desc">A track record of delivering real-world Salesforce solutions across industries.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="tl-header">
+                        <div class="tl-role">Salesforce Developer</div>
+                        <div class="tl-date">Feb 2026 – Aug 2026</div>
+                    </div>
+                    <div class="tl-company">Freelance | DevToSpace — Remote</div>
+                    <ul class="tl-list">
+                        <li>Built <strong>Media Buying</strong>, a Salesforce app for e-commerce &amp; advertising to reduce wasted ad spend by tracking website and social media performance data.</li>
+                        <li>Designed the core data pipeline to capture and centralise tracking data, transforming raw metrics into actionable insights.</li>
+                        <li>Developed Apex service classes and LWC components powering a data-driven media buying dashboard.</li>
+                        <li>Built REST API integrations with advertising &amp; social media platforms using Postman.</li>
+                        <li>Achieved 80–90% Apex test coverage across the application.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="tl-header">
+                        <div class="tl-role">Salesforce Coach</div>
+                        <div class="tl-date">Oct 2025 – Jan 2026</div>
+                    </div>
+                    <div class="tl-company">Ark-X Academy — Rabat, Morocco</div>
+                    <ul class="tl-list">
+                        <li>Delivered hands-on training on Salesforce Administration &amp; Development covering Flows, Apex, and LWC.</li>
+                        <li>Mentored students through real-world projects, guiding them toward certification &amp; career readiness.</li>
+                        <li>Reviewed technical deliverables and enforced Salesforce platform best practices.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="tl-header">
+                        <div class="tl-role">Volunteer Mentor — Salesforce Associate &amp; Administrator</div>
+                        <div class="tl-date">12-Week Program</div>
+                    </div>
+                    <div class="tl-company">ALX — Remote</div>
+                    <ul class="tl-list">
+                        <li>Guided learners through the Salesforce Associate &amp; Administrator Program, maintaining high completion rates.</li>
+                        <li>Led catch-up sessions and group discussions with empathy and clarity.</li>
+                        <li>Built an inclusive, collaborative learning environment grounded in trust and community values.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="tl-header">
+                        <div class="tl-role">Salesforce Administrator | Developer</div>
+                        <div class="tl-date">2023 – 2025</div>
+                    </div>
+                    <div class="tl-company">Freelance — Remote</div>
+                    <ul class="tl-list">
+                        <li>Led end-to-end Salesforce system migrations including planning, testing, and execution via Sandbox, Flows, Apex, and REST API.</li>
+                        <li>Designed custom integrations with IT and business stakeholders for seamless data flow.</li>
+                        <li>Enforced security through Role Hierarchy, Sharing Settings, and Field-Level Security.</li>
+                        <li>Configured profiles, permission sets; performed data import/export and cleansing.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: #f1f5f9;">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Featured Work</div>
+            <h2 class="section-title">Key Projects</h2>
+            <p class="section-desc">Real solutions solving real business problems on the Salesforce platform.</p>
+        </div>
+        <div class="projects-grid">
+
+            <!-- Project 1: PowerShot -->
+            <div class="project-card">
+                <div class="project-banner power"></div>
+                <div class="project-body">
+                    <div class="project-tag power">Flagship Project</div>
+                    <h3 class="project-title">PowerShot — Oil &amp; Gas Salesforce Platform</h3>
+                    <p class="project-desc">
+                        End-to-end Oil &amp; Gas platform covering the full value chain — from mineral rights and drilling to crude transport, refining, and retail fuel sales. Includes Agentforce AI assistant, SCADA/PI telemetry integration, and an Experience Cloud JV Partner Portal.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-pill">31 Custom Objects</span>
+                        <span class="tech-pill">60 Apex Classes</span>
+                        <span class="tech-pill">9 Triggers</span>
+                        <span class="tech-pill">11 Flows</span>
+                        <span class="tech-pill">15 LWC</span>
+                        <span class="tech-pill">Agentforce</span>
+                        <span class="tech-pill">GenAI</span>
+                        <span class="tech-pill">Experience Cloud</span>
+                        <span class="tech-pill">HMAC-SHA256</span>
+                    </div>
+                    <ul class="tl-list" style="margin-bottom: 1.2rem;">
+                        <li>Built Agentforce O&G Operations Assistant with 8 GenAI functions, 12 plugins, and multi-agent planner bundle.</li>
+                        <li>Integrated SCADA/PI telemetry, EIA pricing, Petrel well sync, WhatsApp Cloud, Slack HSE, and EPA CDX filing.</li>
+                        <li>Implemented Experience Cloud JV Partner Portal with Account-matched sharing sets.</li>
+                        <li>20 role-based permission sets across 13 business roles.</li>
+                    </ul>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="https://github.com/AbdoAddouli/Powershot" class="project-link" target="_blank">GitHub →</a>
+                        <a href="https://abdoaddouli.github.io/Powershot/" class="project-link" target="_blank">Live Docs →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: GTM Integration -->
+            <div class="project-card">
+                <div class="project-banner"></div>
+                <div class="project-body">
+                    <div class="project-tag">Salesforce DX</div>
+                    <h3 class="project-title">GTM Salesforce Integration — E-Commerce Marketing Automation</h3>
+                    <p class="project-desc">
+                        Full Salesforce DX package (API v66.0) automating end-to-end provisioning of Google Tag Manager containers, GA4 properties, and advertising pixels (TikTok, Snapchat, LinkedIn) for e-commerce stores.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-pill">Apex</span>
+                        <span class="tech-pill">LWC</span>
+                        <span class="tech-pill">SFDX</span>
+                        <span class="tech-pill">REST API</span>
+                        <span class="tech-pill">OAuth 2.0</span>
+                        <span class="tech-pill">Queueable</span>
+                        <span class="tech-pill">Named Credentials</span>
+                        <span class="tech-pill">Google APIs</span>
+                    </div>
+                    <ul class="tl-list" style="margin-bottom: 1.2rem;">
+                        <li>Designed a custom data model (Store__c) with async queueable pipeline, rollback logic, and persistent status tracking.</li>
+                        <li>Developed 8 Apex service classes integrating GTM v2, GA4 Admin/Data, and Shopify Admin APIs.</li>
+                        <li>Created LWC components — storeManager dashboard and storeProvisioning wizard.</li>
+                        <li>Achieved 85–95% test coverage across 8 test classes and 89 test methods.</li>
+                    </ul>
+                    <a href="https://github.com/AbdoAddouli/GTM-Salesforce-integration-" class="project-link" target="_blank">GitHub →</a>
+                </div>
+            </div>
+
+            <!-- Project 3: QuickBooks Integration -->
+            <div class="project-card">
+                <div class="project-banner" style="background: linear-gradient(90deg, #2ca01c, #16812a);"></div>
+                <div class="project-body">
+                    <div class="project-tag" style="color: #2ca01c; background: rgba(44,160,28,0.1);">Integration</div>
+                    <h3 class="project-title">Salesforce ↔ QuickBooks Online Integration</h3>
+                    <p class="project-desc">
+                        Native Salesforce integration connecting to QuickBooks Online via REST API and OAuth 2.0. Syncs Products and Customers bidirectionally without any middleware, using Custom Metadata for secure credential management.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-pill">Apex</span>
+                        <span class="tech-pill">OAuth 2.0</span>
+                        <span class="tech-pill">REST API</span>
+                        <span class="tech-pill">Custom Metadata</span>
+                        <span class="tech-pill">Visualforce</span>
+                        <span class="tech-pill">QuickBooks API v3</span>
+                    </div>
+                    <ul class="tl-list" style="margin-bottom: 1.2rem;">
+                        <li>Built OAuth 2.0 token lifecycle management — authorize, exchange, refresh, and auto-renew via Custom Metadata.</li>
+                        <li>Implemented Product → QB Item and Account/Contact → QB Customer sync with External ID tracking.</li>
+                        <li>Documented and fixed 9 bugs including token handling, SOQL typos, and variable shadowing issues.</li>
+                    </ul>
+                    <a href="https://github.com/AbdoAddouli/Saleforce-Quickbook-integration" class="project-link" target="_blank">GitHub →</a>
+                </div>
+            </div>
+
+            <!-- Project 4: Zendesk Ticketing -->
+            <div class="project-card">
+                <div class="project-banner" style="background: linear-gradient(90deg, #03363d, #17494d);"></div>
+                <div class="project-body">
+                    <div class="project-tag" style="color: #03363d; background: rgba(3,54,61,0.1);">Integration</div>
+                    <h3 class="project-title">Salesforce → Zendesk Ticketing Integration</h3>
+                    <p class="project-desc">
+                        Automatically creates Zendesk tickets from Salesforce Cases using Apex triggers, a handler class, and a reusable utility with HTTP Basic Auth. Follows the thin-trigger pattern with @future async callouts.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-pill">Apex</span>
+                        <span class="tech-pill">Triggers</span>
+                        <span class="tech-pill">REST API</span>
+                        <span class="tech-pill">@future</span>
+                        <span class="tech-pill">Basic Auth</span>
+                        <span class="tech-pill">Custom Labels</span>
+                    </div>
+                    <ul class="tl-list" style="margin-bottom: 1.2rem;">
+                        <li>Designed Case → Zendesk Ticket field mapping with priority lowercasing and requester resolution.</li>
+                        <li>Built reusable TicketWrapper DTO and utility class for Zendesk API POST requests.</li>
+                        <li>Implemented batch/future context guards to prevent nested @future call errors.</li>
+                    </ul>
+                    <a href="https://github.com/AbdoAddouli/Zendesk_Ticketing" class="project-link" target="_blank">GitHub →</a>
+                </div>
+            </div>
+
+            <!-- Project 5: Salesforce Energy -->
+            <div class="project-card">
+                <div class="project-banner" style="background: linear-gradient(90deg, #f59e0b, #d97706);"></div>
+                <div class="project-body">
+                    <div class="project-tag" style="color: #d97706; background: rgba(217,119,6,0.1);">Architecture</div>
+                    <h3 class="project-title">Salesforce Energy — O&amp;G Architecture Blueprint</h3>
+                    <p class="project-desc">
+                        Comprehensive Salesforce DX project defining the architecture, business process mapping, and deployment strategy for an Oil &amp; Gas platform. Includes detailed data models, enhancement guides, and integration plans.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-pill">SFDX</span>
+                        <span class="tech-pill">Apex</span>
+                        <span class="tech-pill">LWC</span>
+                        <span class="tech-pill">Architecture</span>
+                        <span class="tech-pill">Business Process Mapping</span>
+                    </div>
+                    <ul class="tl-list" style="margin-bottom: 1.2rem;">
+                        <li>Authored ARCHITECTURE.md, BUSINESS_PROCESS_MAPPING.md, and ENHANCEMENT_GUIDE.md for the full platform.</li>
+                        <li>Defined Oil &amp; Gas architecture covering Upstream, Midstream, Downstream, and Corporate segments.</li>
+                        <li>Created phased deployment plan with dependency-ordered sequence and manual post-deployment steps.</li>
+                    </ul>
+                    <a href="https://github.com/AbdoAddouli/Salesforce-Energy" class="project-link" target="_blank">GitHub →</a>
+                </div>
+            </div>
+
+            <!-- Project 6: RSS Feed -->
+            <div class="project-card">
+                <div class="project-banner" style="background: linear-gradient(90deg, #8b5cf6, #6d28d9);"></div>
+                <div class="project-body">
+                    <div class="project-tag" style="color: #6d28d9; background: rgba(109,40,217,0.1);">Data</div>
+                    <h3 class="project-title">RSS Feed → Salesforce News Ingestion</h3>
+                    <p class="project-desc">
+                        Salesforce DX project that retrieves and parses news articles from external RSS feeds, ingesting structured content directly into Salesforce for internal monitoring and dashboards.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-pill">Apex</span>
+                        <span class="tech-pill">SFDX</span>
+                        <span class="tech-pill">HTTP Callout</span>
+                        <span class="tech-pill">XML Parsing</span>
+                    </div>
+                    <ul class="tl-list" style="margin-bottom: 1.2rem;">
+                        <li>Built HTTP callout service to fetch and parse RSS/XML feeds into Salesforce records.</li>
+                        <li>Designed custom object model for storing and querying ingested news articles.</li>
+                    </ul>
+                    <a href="https://github.com/AbdoAddouli/RSS-feed" class="project-link" target="_blank">GitHub →</a>
+                </div>
+            </div>
+
+        </div>
+        <div style="text-align: center; margin-top: 2.5rem;">
+            <a href="https://github.com/AbdoAddouli?tab=repositories" class="btn btn-primary" style="background: var(--accent); color: #fff;" target="_blank">
+                View All 16 Repositories on GitHub →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Expertise</div>
+            <h2 class="section-title">Core Competencies</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-group">
+                <div class="skill-group-icon sf">&#9726;</div>
+                <div class="skill-group-title">Salesforce Platform</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Sales Cloud</span>
+                    <span class="skill-tag">Service Cloud</span>
+                    <span class="skill-tag">Data Cloud</span>
+                    <span class="skill-tag">Revenue Cloud</span>
+                    <span class="skill-tag">Experience Cloud</span>
+                    <span class="skill-tag">Lightning Experience</span>
+                    <span class="skill-tag">App Builder</span>
+                    <span class="skill-tag">Sandbox Management</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <div class="skill-group-icon dev">&lt;/&gt;</div>
+                <div class="skill-group-title">Development &amp; Automation</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Apex</span>
+                    <span class="skill-tag">Triggers (Thin-Pattern)</span>
+                    <span class="skill-tag">SOQL / SOSL</span>
+                    <span class="skill-tag">LWC</span>
+                    <span class="skill-tag">Flows</span>
+                    <span class="skill-tag">Queueable / Batch</span>
+                    <span class="skill-tag">Platform Events</span>
+                    <span class="skill-tag">REST API</span>
+                    <span class="skill-tag">OAuth 2.0</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <div class="skill-group-icon ai">&#9733;</div>
+                <div class="skill-group-title">Agentforce &amp; AI</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">GenAI Functions</span>
+                    <span class="skill-tag">GenAI Plugins</span>
+                    <span class="skill-tag">Multi-Agent Planner</span>
+                    <span class="skill-tag">Agent Orchestration</span>
+                </div>
+            </div>
+            <div class="skill-group">
+                <div class="skill-group-icon data">&#9632;</div>
+                <div class="skill-group-title">Data Management &amp; Integrations</div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Data Loader</span>
+                    <span class="skill-tag">Salesforce Inspector</span>
+                    <span class="skill-tag">Data Streams</span>
+                    <span class="skill-tag">Identity Resolution</span>
+                    <span class="skill-tag">Named Credentials</span>
+                    <span class="skill-tag">SFDX</span>
+                    <span class="skill-tag">Postman</span>
+                    <span class="skill-tag">Webhooks</span>
+                    <span class="skill-tag">Google Tag Manager API</span>
+                    <span class="skill-tag">GA4 APIs</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="background: #f1f5f9;">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Credentials</div>
+            <h2 class="section-title">Salesforce Certifications</h2>
+        </div>
+        <div class="certs-row">
+            <div class="cert-card">
+                <div class="cert-icon">&#127942;</div>
+                <div class="cert-name">Platform Developer II</div>
+                <div class="cert-year">Salesforce · 2026</div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">&#128187;</div>
+                <div class="cert-name">Platform Developer I</div>
+                <div class="cert-year">Salesforce · 2026</div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">&#129302;</div>
+                <div class="cert-name">Agentforce Specialist</div>
+                <div class="cert-year">Salesforce · 2025</div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">&#9881;</div>
+                <div class="cert-name">Administrator</div>
+                <div class="cert-year">Salesforce · 2024</div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon">&#128218;</div>
+                <div class="cert-name">Associate</div>
+                <div class="cert-year">Salesforce · 2023</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Let's Connect</div>
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-desc">Open to Salesforce consulting, development, and coaching opportunities.</p>
+        </div>
+        <div class="contact-grid">
+            <a href="mailto:addouli.abdelmoumen@gmail.com" class="contact-item">
+                <div class="contact-icon">&#9993;</div>
+                <div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value">addouli.abdelmoumen@gmail.com</div>
+                </div>
+            </a>
+            <a href="tel:+212641318265" class="contact-item">
+                <div class="contact-icon">&#9743;</div>
+                <div>
+                    <div class="contact-label">Phone</div>
+                    <div class="contact-value">+212 641 318 265</div>
+                </div>
+            </a>
+            <a href="https://github.com/AbdoAddouli" class="contact-item" target="_blank">
+                <div class="contact-icon">&#9733;</div>
+                <div>
+                    <div class="contact-label">GitHub</div>
+                    <div class="contact-value">AbdoAddouli</div>
+                </div>
+            </a>
+            <a href="https://www.salesforce.com/trailblazer/abdoaddouli" class="contact-item" target="_blank">
+                <div class="contact-icon">&#127793;</div>
+                <div>
+                    <div class="contact-label">Trailhead</div>
+                    <div class="contact-value">abdoaddouli</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Addouli Abdelmoumen. Built with passion on the Salesforce Platform.</p>
+</footer>
+
+<script>
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+    });
+</script>
+
+</body>
+</html>
