@@ -240,6 +240,79 @@
         }
         .project-link:hover { gap: 0.7rem; }
 
+        /* ── ACADEMY ── */
+        .academy-banner {
+            background: var(--gradient);
+            border-radius: 20px; padding: 2.5rem;
+            display: grid; grid-template-columns: 1.4fr 1fr;
+            gap: 2.5rem; align-items: center;
+            margin-bottom: 2.5rem; position: relative; overflow: hidden;
+        }
+        .academy-banner::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+        .academy-banner > * { position: relative; z-index: 1; }
+        .academy-kicker {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+            color: #93c5fd; background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 0.3rem 0.9rem; border-radius: 100px; margin-bottom: 1rem;
+        }
+        .academy-banner h3 {
+            font-size: 1.7rem; font-weight: 800; color: #fff;
+            letter-spacing: -0.5px; margin-bottom: 0.8rem;
+        }
+        .academy-banner p {
+            color: rgba(255,255,255,0.72); font-size: 0.95rem;
+            line-height: 1.75; margin-bottom: 1.6rem;
+        }
+        .academy-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        .academy-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+        .academy-stat {
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 14px; padding: 1.1rem 0.8rem; text-align: center;
+        }
+        .academy-stat b { display: block; font-size: 1.7rem; font-weight: 800; color: #fff; letter-spacing: -1px; }
+        .academy-stat span {
+            font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px;
+            color: rgba(255,255,255,0.55); font-weight: 500;
+        }
+        .academy-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;
+        }
+        .academy-card {
+            --ac: var(--accent);
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-left: 4px solid var(--ac); border-radius: 14px;
+            padding: 1.1rem 1.2rem; text-decoration: none; display: block;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .academy-card:hover {
+            transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+            border-color: var(--ac); border-left-color: var(--ac);
+        }
+        .academy-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.2rem; }
+        .ac-cert { font-size: 0.7rem; font-weight: 700; color: var(--ac); letter-spacing: 0.2px; }
+        .academy-card p { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.6rem; line-height: 1.6; }
+        .academy-features {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 0.8rem 1.5rem; margin-top: 2.5rem; padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+        .academy-features li {
+            list-style: none; position: relative; padding-left: 1.6rem;
+            font-size: 0.88rem; color: var(--text-muted);
+        }
+        .academy-features li::before {
+            content: '\2713'; position: absolute; left: 0; top: 0;
+            width: 1.1rem; height: 1.1rem; border-radius: 50%;
+            background: rgba(16,185,129,0.12); color: var(--success);
+            font-size: 0.65rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
+
         /* ── SKILLS ── */
         .skills-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -320,6 +393,10 @@
             .stat-num { font-size: 1.5rem; }
             .projects-grid { grid-template-columns: 1fr; }
             .skills-grid { grid-template-columns: 1fr; }
+            .academy-banner { grid-template-columns: 1fr; padding: 1.8rem 1.4rem; gap: 1.8rem; }
+            .academy-banner h3 { font-size: 1.35rem; }
+            .academy-actions .btn { flex: 1; justify-content: center; }
+            .academy-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -332,6 +409,7 @@
         <ul class="nav-links">
             <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#academy">Academy</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#certifications">Certifications</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -362,6 +440,7 @@
             <div><div class="stat-num">4+</div><div class="stat-label">Years Experience</div></div>
             <div><div class="stat-num">5</div><div class="stat-label">Certifications</div></div>
             <div><div class="stat-num">16</div><div class="stat-label">GitHub Projects</div></div>
+            <div><div class="stat-num">10</div><div class="stat-label">Academy Roadmaps</div></div>
             <div><div class="stat-num">60+</div><div class="stat-label">Apex Classes</div></div>
         </div>
     </div>
@@ -621,6 +700,102 @@
                 View All 16 Repositories on GitHub →
             </a>
         </div>
+    </div>
+</section>
+
+<!-- ACADEMY -->
+<section id="academy" style="background: #f1f5f9;">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Knowledge Sharing</div>
+            <h2 class="section-title">Abdo&rsquo;s Salesforce Academy</h2>
+            <p class="section-desc">A free, self-paced learning platform I built to consolidate ten Salesforce certification roadmaps into one interactive experience.</p>
+        </div>
+
+        <div class="academy-banner">
+            <div>
+                <div class="academy-kicker">&#127891; Open Source Learning Platform</div>
+                <h3>One studio for all 10 Salesforce roadmaps</h3>
+                <p>
+                    Ten separate certification roadmaps, each with its own repo and website, merged into a single
+                    hash-routed application. Study phases, lessons, quizzes, gated solutions, exercises and
+                    mini-projects for every track &mdash; with one shared progress store, global search across all
+                    academies, and printable certificates. No account, no server, no runtime dependencies.
+                </p>
+                <div class="academy-actions">
+                    <a href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/" class="btn btn-primary" target="_blank">Launch the Academy &rarr;</a>
+                    <a href="https://github.com/AbdoAddouli/Abdo-s-Salesforce-Academy" class="btn btn-outline" target="_blank">View Source</a>
+                </div>
+            </div>
+            <div class="academy-stats">
+                <div class="academy-stat"><b>10</b><span>Academies</span></div>
+                <div class="academy-stat"><b>161</b><span>Roadmap Phases</span></div>
+                <div class="academy-stat"><b>943</b><span>Quiz Questions</span></div>
+                <div class="academy-stat"><b>2.7k+</b><span>Study Topics</span></div>
+            </div>
+        </div>
+
+        <div class="academy-grid">
+            <a class="academy-card" style="--ac: #00A1E0;" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/#/a/admin" target="_blank">
+                <h4>Administration</h4>
+                <div class="ac-cert">Salesforce Administrator</div>
+                <p>Data model, security, Flows, approvals, data ops and analytics &mdash; 14 phases from zero to cert-ready.</p>
+            </a>
+            <a class="academy-card" style="--ac: #8B5CF6;" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/#/a/dev" target="_blank">
+                <h4>Developer I &amp; II</h4>
+                <div class="ac-cert">Platform Developer I &amp; II</div>
+                <p>Apex, triggers, testing, LWC, integrations and governor limits &mdash; 17 phases of hands-on practice.</p>
+            </a>
+            <a class="academy-card" style="--ac: #F59E0B;" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/#/a/cpq" target="_blank">
+                <h4>CPQ &amp; Revenue Cloud</h4>
+                <div class="ac-cert">Salesforce CPQ Specialist</div>
+                <p>Quote-to-Cash end to end: price books, bundles, approvals, amendments and multi-currency.</p>
+            </a>
+            <a class="academy-card" style="--ac: #10B981;" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/#/a/datacloud" target="_blank">
+                <h4>Data Cloud 360</h4>
+                <div class="ac-cert">Data Cloud Consultant</div>
+                <p>Data lifecycle, DLO/DMO, segmentation, identity resolution, harmonisation and activation.</p>
+            </a>
+            <a class="academy-card" style="--ac: #84CC16;" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/#/a/agentforce" target="_blank">
+                <h4>Agentforce &amp; AI</h4>
+                <div class="ac-cert">Agentforce Specialist</div>
+                <p>Agent architecture, actions, Data Cloud grounding, prompt engineering, Agent Script and MCP/A2A.</p>
+            </a>
+            <a class="academy-card" style="--ac: #14B8A6;" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/#/a/mktcloud" target="_blank">
+                <h4>Marketing Cloud</h4>
+                <div class="ac-cert">Marketing Cloud Consultant</div>
+                <p>Subscriber data model, Data 360 identity, deliverability, journeys, consent and analytics.</p>
+            </a>
+            <a class="academy-card" style="--ac: #3B82F6;" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/#/a/service" target="_blank">
+                <h4>Service Cloud</h4>
+                <div class="ac-cert">Service Cloud Consultant</div>
+                <p>Case lifecycle, entitlements, Omni-Channel, knowledge, console and Einstein bots.</p>
+            </a>
+            <a class="academy-card" style="--ac: #0EA5E9;" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/#/a/sales" target="_blank">
+                <h4>Sales Cloud</h4>
+                <div class="ac-cert">Sales Cloud Consultant</div>
+                <p>Pipelines, forecasting, territory management, CPQ-lite automation and Einstein selling.</p>
+            </a>
+            <a class="academy-card" style="--ac: #6366F1;" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/#/a/ba" target="_blank">
+                <h4>Business Analyst</h4>
+                <div class="ac-cert">Salesforce Business Analyst</div>
+                <p>Requirements, process mapping, agile discovery and solution design with real artefact patterns.</p>
+            </a>
+            <a class="academy-card" style="--ac: #EC4899;" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/#/a/headless" target="_blank">
+                <h4>Headless &amp; MCP</h4>
+                <div class="ac-cert">Headless + MCP</div>
+                <p>Headless 360 architecture, Composable Storefront and Model Context Protocol servers for AI agents.</p>
+            </a>
+        </div>
+
+        <ul class="academy-features">
+            <li>Unified progress across all 10 academies, migrated automatically from the standalone sites</li>
+            <li>Gated solutions &mdash; answers stay hidden until you attempt the question first</li>
+            <li>Global search over every phase, lesson and quiz (press <strong>/</strong> anywhere)</li>
+            <li>Progress stored locally in your browser &mdash; with JSON export and import</li>
+            <li>Inline notes, lesson bookmarks and a printable certificate per academy</li>
+            <li>Deterministic build script merges the ten source repos; CI validates the bundle on every push</li>
+        </ul>
     </div>
 </section>
 
