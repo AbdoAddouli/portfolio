@@ -141,9 +141,10 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:.94rem;border-top:1px so
 figure.big{margin:34px 0 0}
 figure.big svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px}
 figcaption.cap{font-size:.92rem;color:var(--muted);margin-top:10px;font-style:italic;font-family:Newsreader,Georgia,serif}
-.videos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
-@media(max-width:720px){.videos{grid-template-columns:1fr}}
-.video-item{margin:0}
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}
+@media(max-width:820px){.videos{grid-template-columns:1fr}}
+.video-item{margin:0;display:flex;flex-direction:column}
+.video-item video{margin-top:auto}
 .video-item h3{font-size:1.25rem;margin-bottom:6px}
 .video-item p{color:var(--muted);margin:0 0 12px}
 .video-item video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
@@ -552,14 +553,19 @@ figcaption.cap{font-size:.92rem;color:var(--muted);margin-top:10px;font-style:it
   <h2>Watch it in action</h2>
   <div class="videos">
     <figure class="video-item">
-      <h3>Client scenario</h3>
+      <h3>Client Demo</h3>
       <p>The customer journey through the portal, including the Allo Portal Agent helping a logged-in user.</p>
       <video controls preload="metadata" playsinline src="https://abdoaddouli.github.io/portfolio/videos/ALLO-Client-Scenario-Final.mp4"></video>
     </figure>
     <figure class="video-item">
-      <h3>CTO org demonstration</h3>
+      <h3>Technical Demo</h3>
       <p>Inside the org itself — the real screens and how the data works together behind the scenes.</p>
       <video controls preload="metadata" playsinline src="https://abdoaddouli.github.io/portfolio/videos/ALLO-CTO-Org-Demonstration.mp4"></video>
+    </figure>
+    <figure class="video-item">
+      <h3>Portal Demo</h3>
+      <p>A guided tour inside the customer portal — moving through subscriptions and service requests, with the Allo agent answering at the end.</p>
+      <video controls preload="metadata" playsinline src="https://abdoaddouli.github.io/portfolio/videos/ALLO-Portal-Navigation-Demo.mp4"></video>
     </figure>
   </div>
 
