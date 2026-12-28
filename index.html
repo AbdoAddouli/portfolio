@@ -43,7 +43,16 @@ nav{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:blur(
 .nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 10px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
 .nav-links a:hover{color:var(--ink);background:var(--surface2)}
 .nav-cta{background:var(--blue);color:#fff!important;padding:9px 16px!important;border-radius:999px}
-@media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
+.nav-academy{background:#0b7a6a;color:#fff!important;padding:9px 16px!important;border-radius:999px;
+  box-shadow:0 4px 14px rgba(11,122,106,.35)}
+.nav-academy:hover{background:#096857!important;color:#fff!important}
+@media(max-width:760px){
+  .nav-links a:not(.nav-cta):not(.nav-academy){display:none}
+  .nav-in{gap:10px}
+  .brand{font-size:.92rem;white-space:normal;line-height:1.15;max-width:118px}
+  .nav-links{gap:6px;flex-wrap:nowrap}
+  .nav-links a.nav-cta,.nav-links a.nav-academy{padding:8px 12px!important;font-size:.88rem;white-space:nowrap}
+}
 
 /* hero */
 .hero{padding:56px 0 44px;background:
@@ -220,6 +229,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:.92rem;display:flex;flex
     <a href="#experience">Experience</a>
     <a href="#more">More projects</a>
     <a href="#contact">Contact</a>
+    <a class="nav-academy" href="https://abdoaddouli.github.io/Abdo-s-Salesforce-Academy/" target="_blank" rel="noopener">🎓 Academy ↗</a>
     <a class="nav-cta" href="https://www.linkedin.com/in/abdelmoumen-addouli-246285189/" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
 </div></nav>
